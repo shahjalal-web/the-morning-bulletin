@@ -51,6 +51,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   ))}
                 </div>
               )}
+              {/* Large screens: three more of the newest stories, so this column is as tall as the
+                  advertisement and Most read beside it (no empty space under the cards). */}
+              {home.latest.length > 0 && (
+                <div className="mt-6 hidden gap-6 border-t border-rule pt-6 lg:grid lg:grid-cols-3">
+                  {home.latest.slice(0, 3).map((s) => (
+                    <StoryCard key={s.id} locale={locale} story={s} />
+                  ))}
+                </div>
+              )}
             </section>
             {/* Advertisement first, then the most-read list under it. */}
             <aside className="min-w-0 space-y-8 lg:col-span-3 lg:border-l lg:border-rule lg:pl-6">
