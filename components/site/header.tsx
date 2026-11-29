@@ -5,6 +5,7 @@ import { getT } from "@/lib/i18n";
 import type { ArticleCard, Category } from "@/lib/types";
 import { paths } from "@/lib/urls";
 import { AccountButton, LanguageSwitch, ThemeToggle, TodayDate } from "./header-controls";
+import { FitRow } from "./fit-row";
 import { NavDropdown } from "./nav-dropdown";
 import { SectionsMenu } from "./sections-menu";
 
@@ -70,8 +71,9 @@ export function SiteHeader({ locale, categories }: { locale: Locale; categories:
       <nav aria-label={t("primary")} className="border-t border-rule">
         <div className="mx-auto flex max-w-7xl items-stretch px-2 sm:px-4">
           {/* Sections scroll horizontally on small screens (the full list is one tap away); on large
-              screens they wrap and each one opens its subsections on hover or keyboard focus. */}
-          <ul className="flex flex-1 gap-1 overflow-x-auto py-1 scrollbar-none lg:flex-wrap lg:overflow-visible">
+              screens they stay on one line (what does not fit is in "All sections") and each one
+              opens its subsections on hover or keyboard focus. */}
+          <FitRow className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto py-1 scrollbar-none lg:overflow-hidden">
             <li>
               <Link href={paths.latest(locale)} className="inline-flex min-h-11 items-center whitespace-nowrap rounded px-3 text-[0.9375rem] font-semibold hover:bg-surface-2">
                 {t("latest")}
@@ -94,7 +96,7 @@ export function SiteHeader({ locale, categories }: { locale: Locale; categories:
                 </li>
               );
             })}
-          </ul>
+          </FitRow>
           <SectionsMenu
             label={t("allSections")}
             openLabel={t("menuOpen")}

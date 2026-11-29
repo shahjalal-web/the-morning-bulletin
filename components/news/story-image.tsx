@@ -22,7 +22,11 @@ export function StoryImage({
   fill?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-surface-2 ${fill ? "h-full w-full" : ""} ${className}`} style={fill ? undefined : { aspectRatio: ratio }}>
+    // The photo zooms in slightly under the mouse (pointer devices only; not with reduced motion).
+    <div
+      className={`relative overflow-hidden bg-surface-2 [&>img]:transition-transform [&>img]:duration-500 [&>img]:ease-out hover:[&>img]:scale-[1.06] motion-reduce:[&>img]:transition-none motion-reduce:hover:[&>img]:scale-100 ${fill ? "h-full w-full" : ""} ${className}`}
+      style={fill ? undefined : { aspectRatio: ratio }}
+    >
       <Image
         src={image.url}
         alt={image.alt}

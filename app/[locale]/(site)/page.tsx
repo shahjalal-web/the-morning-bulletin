@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { LeadStory, NumberedList, StoryCard } from "@/components/news/cards";
 import { EmptyState, JsonLd, SectionHeading } from "@/components/news/common";
 import { HomeBlocks } from "@/components/news/home-blocks";
+import { AdSlot } from "@/components/site/consent";
 import { AlternateLink } from "@/components/site/header-controls";
 import { getHomepage, getPopular } from "@/lib/api";
 import { isLocale, otherLocale, SITE_NAME } from "@/lib/config";
@@ -51,7 +52,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 </div>
               )}
             </section>
-            <aside className="min-w-0 lg:col-span-3 lg:border-l lg:border-rule lg:pl-6">
+            {/* Advertisement first, then the most-read list under it. */}
+            <aside className="min-w-0 space-y-8 lg:col-span-3 lg:border-l lg:border-rule lg:pl-6">
+              <AdSlot placement="sidebar" />
               <section aria-labelledby="most-read">
                 <SectionHeading id="most-read">{t("mostRead")}</SectionHeading>
                 {popular.length > 0 ? (

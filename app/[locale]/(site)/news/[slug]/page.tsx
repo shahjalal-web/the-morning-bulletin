@@ -193,14 +193,15 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/news/
           )}
         </article>
 
+        {/* Advertisement first, then the most-read list under it. */}
         <aside className="focus-hide space-y-8">
+          <AdSlot placement="sidebar" />
           {popular.length > 0 && (
             <section aria-labelledby="aside-most-read">
               <SectionHeading id="aside-most-read">{home("mostRead")}</SectionHeading>
               <NumberedList locale={locale} stories={popular} />
             </section>
           )}
-          <AdSlot placement="sidebar" />
         </aside>
       </div>
 

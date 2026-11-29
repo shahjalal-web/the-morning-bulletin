@@ -7,7 +7,7 @@ import { paths } from "@/lib/urls";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-/** Shown (with HTTP 403) when a signed-in user opens a newsroom area they may not use. */
+/** Shown when a signed-in user opens a newsroom area they may not use (the proxy rewrites to it). */
 export default async function NoAccessPage({ params }: PageProps<"/[locale]/no-access">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();

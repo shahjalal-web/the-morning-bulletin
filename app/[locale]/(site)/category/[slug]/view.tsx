@@ -46,7 +46,7 @@ export async function CategoryView({ rawLocale, rawSlug, page }: { rawLocale: st
             {category.children.length > 0 && (
               <nav aria-label={t("subsections")} className="mt-4 flex flex-wrap gap-2">
                 {category.children.map((c) => (
-                  <Link key={c.id} href={paths.category(locale, c.slug)} className="rounded-full border border-rule-strong px-3 py-1.5 text-sm hover:bg-surface-2">
+                  <Link key={c.id} href={paths.category(locale, c.slug)} className="rounded-full border border-brand/40 bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand transition-colors hover:bg-brand hover:text-brand-ink">
                     {c.name}
                   </Link>
                 ))}
