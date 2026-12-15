@@ -109,7 +109,11 @@ export async function getArticle(locale: Locale, slug: string): Promise<ArticleR
   const res = await get<{ data: ArticleDetail | null; redirect?: { slug: string } }>(
     `/articles/by-slug/${encodeURIComponent(slug)}?${q({ locale })}`,
   );
-  if (res?.data) cacheTag(`article-group:${res.data.translationGroup}`);
+  if (res?.data) {
+    cacheTag(`article-group:${res.data.translationGroup}`);
+    // A changed or removed byline (name, photo) refreshes every story it appears on.
+    for (const a of res.data.authors) cacheTag(`byline:${a.id}`);
+  }
   return { article: res?.data ?? null, redirect: res?.redirect?.slug ?? null };
 }
 

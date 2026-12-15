@@ -8,6 +8,9 @@ export interface Category {
   parentId: string | null;
   /** False when the newsroom hid it from the menu bar (its page still works). */
   inMenu?: boolean;
+  /** Section logo, shown on its sidebar card when `sidebarPromo` is on. */
+  logoUrl?: string | null;
+  sidebarPromo?: boolean;
   alternates: Record<Locale, string | null>;
 }
 
@@ -24,15 +27,21 @@ export interface Tag {
   count?: number;
 }
 
+/** Profile networks a reporter's byline may link to. */
+export type AuthorSocialKey = "facebook" | "x" | "instagram" | "linkedin" | "youtube" | "website";
+export type AuthorSocialLinks = Partial<Record<AuthorSocialKey, string>>;
+
 export interface AuthorRef {
   id: string;
   name: string;
   slug: string | null;
+  avatarUrl: string | null;
+  /** Only the reporter's filled-in profile links. */
+  social?: AuthorSocialLinks;
 }
 
 export interface Author extends AuthorRef {
   bio: string;
-  avatarUrl: string | null;
 }
 
 export interface Image {

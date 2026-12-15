@@ -11,6 +11,8 @@
     "home": "Home",
     "by": "By",
     "published": "Published",
+    "publishedAt": "Published",
+    "newsDesk": "News Desk",
     "updated": "Updated",
     "minutesRead": "{count, plural, one {# min read} other {# min read}}",
     "edition": "Dhaka edition",

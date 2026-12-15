@@ -13,7 +13,7 @@ export interface Me {
   role: string;
   canPublish: boolean;
   permissions: string[];
-  author: { isPublic: boolean; slug: string | null; name: { bn?: string; en?: string }; bio: { bn?: string; en?: string } };
+  author: { isPublic: boolean; slug: string | null; name: { bn?: string; en?: string }; bio: { bn?: string; en?: string }; avatarUrl?: string | null; social?: Partial<Record<string, string | null>> };
   preferences: { theme: "system" | "light" | "dark"; textSize: "sm" | "md" | "lg" | "xl"; locale?: "bn" | "en" };
   followedCategories: string[];
   followedTags: string[];

@@ -6,7 +6,8 @@ import { GalleryCarousel } from "@/components/article/gallery";
 import { NumberedList, StoryCard } from "@/components/news/cards";
 import { Breadcrumbs, JsonLd, SectionHeading } from "@/components/news/common";
 import { StoryImage } from "@/components/news/story-image";
-import { Byline, PublishedUpdated } from "@/components/news/story-meta";
+import { BylineCard } from "@/components/news/story-meta";
+import { SectionPromos } from "@/components/news/section-promo";
 import { AdSlot } from "@/components/site/consent";
 import { AlternateLink } from "@/components/site/header-controls";
 import { getArticle, getCategory, getPopular, getRecentSlugs, getRelated } from "@/lib/api";
@@ -107,29 +108,21 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/news/
             <Breadcrumbs locale={locale} items={crumbs} />
           </div>
           {/* Headline, picture and text share one width. The summary sits under the picture,
-              and byline, date and reading tools fit in two compact rows. */}
+              and the byline box holds the reporter, the date and the reading tools. */}
           <header className="mt-4">
             {a.format === "explainer" && <p className="kicker">{home("explainers")}</p>}
             {a.format === "opinion" && <p className="kicker">{home("opinion")}</p>}
             <h1 id="article-title" className="headline mt-1 text-[1.75rem] sm:text-[2.1rem] lg:text-[2.35rem]">
               {a.title}
             </h1>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-rule py-2">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <Byline locale={locale} story={a} />
-                <PublishedUpdated locale={locale} story={a} />
-              </div>
-              <div className="no-print">
-                <ReaderControls />
-              </div>
-            </div>
-            <div className="no-print mt-3 flex flex-wrap items-center justify-between gap-3">
+            <BylineCard locale={locale} story={a}>
               <ShareActions url={url} title={a.title} />
               <div className="flex flex-wrap items-center gap-2">
+                <ReaderControls />
                 <EditStoryLink id={a.id} />
                 <BookmarkButton group={a.translationGroup} />
               </div>
-            </div>
+            </BylineCard>
           </header>
 
           {/* A photo gallery shows its photos in a carousel instead of the single cover photo. */}
@@ -196,6 +189,7 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/news/
         {/* Advertisement first, then the most-read list under it. */}
         <aside className="focus-hide space-y-8">
           <AdSlot placement="sidebar" />
+          <SectionPromos locale={locale} />
           {popular.length > 0 && (
             <section aria-labelledby="aside-most-read">
               <SectionHeading id="aside-most-read">{home("mostRead")}</SectionHeading>

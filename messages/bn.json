@@ -11,6 +11,8 @@
     "home": "প্রচ্ছদ",
     "by": "লিখেছেন",
     "published": "প্রকাশ",
+    "publishedAt": "প্রকাশিত হয়েছে",
+    "newsDesk": "নিউজ ডেস্ক",
     "updated": "হালনাগাদ",
     "minutesRead": "{count, plural, other {# মিনিটে পড়ুন}}",
     "edition": "ঢাকা সংস্করণ",

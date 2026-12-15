@@ -2,7 +2,9 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { AvatarField } from "@/components/cms/avatar-field";
 import { formatWhen, useApi } from "@/components/cms/hooks";
+import { socialBody, SocialFields, type SocialDraft } from "@/components/cms/social-fields";
 import { btn, btnPrimary, ErrorNote, field, PageTitle, Panel } from "@/components/cms/shell";
 import { useAuth } from "@/components/providers";
 import { apiFetch, ApiError } from "@/lib/client-api";
@@ -15,7 +17,7 @@ interface User {
   canPublish: boolean;
   disabled: boolean;
   lastLoginAt?: string;
-  author?: { isPublic?: boolean; slug?: string; name?: { bn?: string; en?: string }; bio?: { bn?: string; en?: string } };
+  author?: { isPublic?: boolean; slug?: string; name?: { bn?: string; en?: string }; bio?: { bn?: string; en?: string }; avatarUrl?: string | null; social?: SocialDraft };
 }
 
 interface RoleOption {
@@ -144,6 +146,8 @@ function UserRow({ user, roles, label, onSaved }: { user: User; roles: RoleOptio
                     ...(u.author?.slug ? { slug: u.author.slug } : {}),
                     name: { bn: u.author?.name?.bn ?? "", en: u.author?.name?.en ?? "" },
                     bio: { bn: u.author?.bio?.bn ?? "", en: u.author?.bio?.en ?? "" },
+                    avatarUrl: u.author?.avatarUrl ?? "",
+                    social: socialBody(u.author?.social ?? {}),
                   },
                 },
               });
@@ -185,7 +189,12 @@ function UserRow({ user, roles, label, onSaved }: { user: User; roles: RoleOptio
               {t("users.bylineSlug")}
               <input value={u.author?.slug ?? ""} onChange={(e) => setU({ ...u, author: { ...u.author, slug: e.target.value } })} className={field} />
             </label>
-            <span />
+            <div className="text-sm sm:row-span-2">
+              {t("users.photo")}
+              <div className="mt-1">
+                <AvatarField value={u.author?.avatarUrl ?? ""} onChange={(url) => setU({ ...u, author: { ...u.author, avatarUrl: url } })} />
+              </div>
+            </div>
             {(["bn", "en"] as const).map((l) => (
               <label key={`n${l}`} className="text-sm">
                 {t(l === "bn" ? "users.bylineNameBn" : "users.bylineNameEn")}
@@ -198,6 +207,9 @@ function UserRow({ user, roles, label, onSaved }: { user: User; roles: RoleOptio
                 <textarea lang={l} rows={2} value={u.author?.bio?.[l] ?? ""} onChange={(e) => setU({ ...u, author: { ...u.author, bio: { ...u.author?.bio, [l]: e.target.value } } })} className={`${field} py-2`} />
               </label>
             ))}
+            <div className="sm:col-span-2">
+              <SocialFields value={u.author?.social ?? {}} onChange={(social) => setU({ ...u, author: { ...u.author, social } })} />
+            </div>
           </fieldset>
           <div className="sm:col-span-2">
             <ErrorNote message={error} />
@@ -211,6 +223,22 @@ function UserRow({ user, roles, label, onSaved }: { user: User; roles: RoleOptio
               <span role="status" className="text-sm text-muted">
                 {saved ? t("common.saved") : ""}
               </span>
+              <button
+                type="button"
+                className="ml-auto inline-flex min-h-11 items-center rounded border border-breaking px-4 text-sm font-semibold text-breaking hover:bg-breaking hover:text-breaking-ink"
+                onClick={async () => {
+                  if (!window.confirm(t("users.removeConfirm", { name: user.displayName ?? user.email ?? "" }))) return;
+                  setError(null);
+                  try {
+                    await apiFetch(`/admin/users/${u.id}`, { method: "DELETE" });
+                    onSaved();
+                  } catch (err) {
+                    setError(err instanceof ApiError ? err.message : t("common.error"));
+                  }
+                }}
+              >
+                {t("users.remove")}
+              </button>
             </div>
           </div>
         </form>

@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { AvatarField } from "@/components/cms/avatar-field";
 import { useApi, type CmsCategory, type CmsTag } from "@/components/cms/hooks";
 import { btn, btnPrimary, can, ErrorNote, field, PageTitle, Panel } from "@/components/cms/shell";
 import { useAuth } from "@/components/providers";
@@ -9,8 +10,8 @@ import Link from "next/link";
 import { apiFetch, ApiError } from "@/lib/client-api";
 import { paths } from "@/lib/urls";
 
-type Draft = { nameBn: string; nameEn: string; slugBn: string; slugEn: string; descBn: string; descEn: string; parent: string; order: number; isActive: boolean };
-const empty: Draft = { nameBn: "", nameEn: "", slugBn: "", slugEn: "", descBn: "", descEn: "", parent: "", order: 0, isActive: true };
+type Draft = { nameBn: string; nameEn: string; slugBn: string; slugEn: string; descBn: string; descEn: string; parent: string; order: number; isActive: boolean; logoUrl: string; sidebarPromo: boolean };
+const empty: Draft = { nameBn: "", nameEn: "", slugBn: "", slugEn: "", descBn: "", descEn: "", parent: "", order: 0, isActive: true, logoUrl: "", sidebarPromo: false };
 const fromCategory = (c: CmsCategory): Draft => ({
   nameBn: c.name.bn,
   nameEn: c.name.en,
@@ -21,6 +22,8 @@ const fromCategory = (c: CmsCategory): Draft => ({
   parent: c.parent ?? "",
   order: c.order,
   isActive: c.isActive,
+  logoUrl: c.logoUrl ?? "",
+  sidebarPromo: c.sidebarPromo === true,
 });
 
 /** Same rule as the API: lower case, letters (any script) and digits joined by hyphens. */
@@ -111,6 +114,8 @@ function CategoryForm({ initial, id, categories, onDone, onClose }: { initial: D
               description: { bn: d.descBn, en: d.descEn },
               parent: d.parent || null,
               isActive: d.isActive,
+              logoUrl: d.logoUrl,
+              sidebarPromo: d.sidebarPromo,
             },
           });
           onDone();
@@ -161,6 +166,14 @@ function CategoryForm({ initial, id, categories, onDone, onClose }: { initial: D
         <input type="checkbox" className="h-5 w-5" checked={d.isActive} onChange={(e) => setD({ ...d, isActive: e.target.checked })} />
         {t("taxonomy.active")}
       </label>
+      <fieldset className="grid gap-2 rounded border border-rule p-3 sm:col-span-2">
+        <legend className="px-1 text-sm font-semibold">{t("taxonomy.promoTitle")}</legend>
+        <AvatarField value={d.logoUrl} onChange={(url) => setD({ ...d, logoUrl: url })} help={t("taxonomy.logoHelp")} />
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" className="h-5 w-5" checked={d.sidebarPromo} onChange={(e) => setD({ ...d, sidebarPromo: e.target.checked })} />
+          {t("taxonomy.sidebarPromo")}
+        </label>
+      </fieldset>
       <div className="sm:col-span-2">
         <ErrorNote message={error} />
         <div className="mt-2 flex flex-wrap gap-2">

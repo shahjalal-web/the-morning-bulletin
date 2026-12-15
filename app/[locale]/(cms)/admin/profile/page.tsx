@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { AvatarField } from "@/components/cms/avatar-field";
+import { socialBody, SocialFields, type SocialDraft } from "@/components/cms/social-fields";
 import { btnPrimary, ErrorNote, field, PageTitle } from "@/components/cms/shell";
 import { useAuth } from "@/components/providers";
 import { apiFetch, ApiError } from "@/lib/client-api";
@@ -15,6 +17,8 @@ export default function ProfilePage() {
     slug: me?.author.slug ?? "",
     name: { bn: me?.author.name.bn ?? "", en: me?.author.name.en ?? "" },
     bio: { bn: me?.author.bio.bn ?? "", en: me?.author.bio.en ?? "" },
+    avatarUrl: me?.author.avatarUrl ?? "",
+    social: (me?.author.social ?? {}) as SocialDraft,
   }));
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -29,7 +33,7 @@ export default function ProfilePage() {
           setError(null);
           setSaved(false);
           try {
-            await apiFetch("/admin/users/me/author", { method: "PATCH", body: { isPublic: a.isPublic, ...(a.slug ? { slug: a.slug } : {}), name: a.name, bio: a.bio } });
+            await apiFetch("/admin/users/me/author", { method: "PATCH", body: { isPublic: a.isPublic, ...(a.slug ? { slug: a.slug } : {}), name: a.name, bio: a.bio, avatarUrl: a.avatarUrl, social: socialBody(a.social) } });
             await refresh();
             setSaved(true);
           } catch (err) {
@@ -45,6 +49,12 @@ export default function ProfilePage() {
           {t("users.bylineSlug")}
           <input value={a.slug} onChange={(e) => setA({ ...a, slug: e.target.value })} className={field} />
         </label>
+        <div className="text-sm sm:col-span-2">
+          {t("users.photo")}
+          <div className="mt-1">
+            <AvatarField value={a.avatarUrl} onChange={(url) => setA({ ...a, avatarUrl: url })} />
+          </div>
+        </div>
         {(["bn", "en"] as const).map((l) => (
           <label key={`n${l}`} className="text-sm">
             {t(l === "bn" ? "users.bylineNameBn" : "users.bylineNameEn")}
@@ -57,6 +67,9 @@ export default function ProfilePage() {
             <textarea lang={l} rows={4} value={a.bio[l]} onChange={(e) => setA({ ...a, bio: { ...a.bio, [l]: e.target.value } })} className={`${field} py-2`} maxLength={600} />
           </label>
         ))}
+        <div className="sm:col-span-2">
+          <SocialFields value={a.social} onChange={(social) => setA({ ...a, social })} />
+        </div>
         <div className="sm:col-span-2">
           <ErrorNote message={error} />
           <div className="mt-2 flex items-center gap-3">

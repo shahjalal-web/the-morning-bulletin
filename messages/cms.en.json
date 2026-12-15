@@ -299,7 +299,10 @@
     "moveStories": "Move its {count} stories to",
     "delete": "Delete section",
     "deleteConfirm": "Delete the section “{name}” for good? Its stories move to the section you chose, and it is removed from the menu and the homepage.",
-    "orderHint": "To change the order of sections in the site's menu bar, or hide one, go to:"
+    "orderHint": "To change the order of sections in the site's menu bar, or hide one, go to:",
+    "promoTitle": "Sidebar logo card",
+    "logoHelp": "The section's logo (for example The Climate Post). The whole logo is shown on the card.",
+    "sidebarPromo": "Show a small logo card for this section in the sidebar (below the ad, above Most read)"
   },
   "homepage": {
     "intro": "Choose which sections appear on the homepage, in what order and with which layout. The lead story, top stories and breaking banner are set from each story’s homepage controls.",
@@ -384,7 +387,16 @@
     "inviteLinkHelp": "Send them this link. It is shown only once, and anyone holding it can set the password.",
     "inviteLink": "Password link",
     "copyLink": "Copy link",
-    "inviteExisting": "{email} already had an account; the role was updated."
+    "inviteExisting": "{email} already had an account; the role was updated.",
+    "photo": "Byline photo",
+    "photoUpload": "Upload photo",
+    "photoLibrary": "From library",
+    "photoRemove": "Remove photo",
+    "photoHelp": "Shown as a circle. Without a photo the site logo is shown.",
+    "remove": "Remove",
+    "removeConfirm": "Remove {name} for good? They can no longer sign in, disappear from every list, and their name is taken off all stories.",
+    "social": "Social links",
+    "socialHelp": "Full links (https://…). Only the ones filled in are shown on stories and the reporter's page."
   },
   "ads": {
     "intro": "The AdSense publisher id comes from the server environment (NEXT_PUBLIC_ADSENSE_CLIENT). Enter the AdSense slot id for each placement and switch it on or off here.",

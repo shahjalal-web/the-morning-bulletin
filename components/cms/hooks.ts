@@ -42,6 +42,8 @@ export interface CmsCategory {
   isActive: boolean;
   /** Missing on sections saved before the menu page existed: shown. */
   showInMenu?: boolean;
+  logoUrl?: string;
+  sidebarPromo?: boolean;
   articleCount: number;
 }
 

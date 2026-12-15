@@ -298,7 +298,13 @@
 /* ------------------------------------------------------------------ */
 /* Print                                                               */
 /* ------------------------------------------------------------------ */
+.print-only {
+  display: none;
+}
 @media print {
+  .print-only {
+    display: flex !important;
+  }
   :root,
   [data-theme="dark"] {
     --paper: #fff;
