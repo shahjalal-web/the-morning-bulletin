@@ -25,6 +25,7 @@ const NAV: { href: string; key: string; permission: string }[] = [
   { href: "homepage", key: "homepage", permission: "homepage:manage" },
   { href: "pages", key: "pages", permission: "pages:manage" },
   { href: "users", key: "users", permission: "users:manage" },
+  { href: "readers", key: "readers", permission: "users:manage" },
   { href: "roles", key: "roles", permission: "roles:manage" },
   { href: "ads", key: "ads", permission: "ads:manage" },
   { href: "audit", key: "audit", permission: "audit:read" },

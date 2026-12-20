@@ -9,6 +9,57 @@ import { btn, btnPrimary, ErrorNote, field, PageTitle, Panel } from "@/component
 import { useAuth } from "@/components/providers";
 import { apiFetch, ApiError } from "@/lib/client-api";
 
+type Byline = { isPublic?: boolean; slug?: string; name?: { bn?: string; en?: string }; bio?: { bn?: string; en?: string }; avatarUrl?: string | null; social?: SocialDraft };
+
+/** What the API takes for a byline; empty fields clear the stored value. */
+const bylineBody = (a: Byline) => ({
+  isPublic: Boolean(a.isPublic),
+  ...(a.slug ? { slug: a.slug } : {}),
+  name: { bn: a.name?.bn ?? "", en: a.name?.en ?? "" },
+  bio: { bn: a.bio?.bn ?? "", en: a.bio?.en ?? "" },
+  avatarUrl: a.avatarUrl ?? "",
+  social: socialBody(a.social ?? {}),
+});
+
+/** A reporter's public byline: author page, name, photo, bio and social links. */
+function BylineFields({ value: a, onChange }: { value: Byline; onChange: (a: Byline) => void }) {
+  const t = useTranslations("cms");
+  return (
+    <fieldset className="grid gap-3 sm:grid-cols-2">
+      <legend className="mb-1 text-sm font-semibold">{t("users.byline")}</legend>
+      <label className="flex items-center gap-2 text-sm sm:col-span-2">
+        <input type="checkbox" className="h-5 w-5" checked={Boolean(a.isPublic)} onChange={(e) => onChange({ ...a, isPublic: e.target.checked })} />
+        {t("users.bylinePublic")}
+      </label>
+      <label className="text-sm">
+        {t("users.bylineSlug")}
+        <input value={a.slug ?? ""} placeholder="khadija-akter" onChange={(e) => onChange({ ...a, slug: e.target.value })} className={field} />
+      </label>
+      <div className="text-sm sm:row-span-2">
+        {t("users.photo")}
+        <div className="mt-1">
+          <AvatarField value={a.avatarUrl ?? ""} onChange={(url) => onChange({ ...a, avatarUrl: url })} />
+        </div>
+      </div>
+      {(["bn", "en"] as const).map((l) => (
+        <label key={`n${l}`} className="text-sm">
+          {t(l === "bn" ? "users.bylineNameBn" : "users.bylineNameEn")}
+          <input lang={l} maxLength={120} value={a.name?.[l] ?? ""} onChange={(e) => onChange({ ...a, name: { ...a.name, [l]: e.target.value } })} className={field} />
+        </label>
+      ))}
+      {(["bn", "en"] as const).map((l) => (
+        <label key={`b${l}`} className="text-sm">
+          {t(l === "bn" ? "users.bioBn" : "users.bioEn")}
+          <textarea lang={l} rows={3} maxLength={600} value={a.bio?.[l] ?? ""} onChange={(e) => onChange({ ...a, bio: { ...a.bio, [l]: e.target.value } })} className={`${field} py-2`} />
+        </label>
+      ))}
+      <div className="sm:col-span-2">
+        <SocialFields value={a.social ?? {}} onChange={(social) => onChange({ ...a, social })} />
+      </div>
+    </fieldset>
+  );
+}
+
 interface User {
   id: string;
   email?: string;
@@ -17,7 +68,7 @@ interface User {
   canPublish: boolean;
   disabled: boolean;
   lastLoginAt?: string;
-  author?: { isPublic?: boolean; slug?: string; name?: { bn?: string; en?: string }; bio?: { bn?: string; en?: string }; avatarUrl?: string | null; social?: SocialDraft };
+  author?: Byline;
 }
 
 interface RoleOption {
@@ -32,6 +83,9 @@ function InviteForm({ roles, onDone }: { roles: RoleOption[]; onDone: () => void
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [role, setRole] = useState("editor");
+  // Reporters' byline details can be filled in right away; the section is optional.
+  const [withByline, setWithByline] = useState(false);
+  const [byline, setByline] = useState<Byline>({ isPublic: true });
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ resetLink: string | null; email: string } | null>(null);
   return (
@@ -47,11 +101,18 @@ function InviteForm({ roles, onDone }: { roles: RoleOption[]; onDone: () => void
             try {
               const res = await apiFetch<{ data: { resetLink: string | null } }>("/admin/users/invite", {
                 method: "POST",
-                body: { email, role, ...(displayName.trim() ? { displayName: displayName.trim() } : {}) },
+                body: {
+                  email,
+                  role,
+                  ...(displayName.trim() ? { displayName: displayName.trim() } : {}),
+                  ...(withByline ? { author: bylineBody(byline) } : {}),
+                },
               });
               setResult({ resetLink: res.data.resetLink, email });
               setEmail("");
               setDisplayName("");
+              setByline({ isPublic: true });
+              setWithByline(false);
               onDone();
             } catch (err) {
               setError(err instanceof ApiError ? err.message : t("common.error"));
@@ -76,6 +137,17 @@ function InviteForm({ roles, onDone }: { roles: RoleOption[]; onDone: () => void
               ))}
             </select>
           </label>
+          <div className="sm:col-span-3">
+            <label className="flex items-center gap-2 text-sm font-semibold">
+              <input type="checkbox" className="h-5 w-5" checked={withByline} onChange={(e) => setWithByline(e.target.checked)} />
+              {t("users.inviteWithByline")}
+            </label>
+            {withByline && (
+              <div className="mt-3 rounded border border-rule p-3">
+                <BylineFields value={byline} onChange={setByline} />
+              </div>
+            )}
+          </div>
           <div className="sm:col-span-3">
             <button type="submit" className={btnPrimary}>
               {t("users.inviteButton")}
@@ -138,17 +210,12 @@ function UserRow({ user, roles, label, onSaved }: { user: User; roles: RoleOptio
               await apiFetch(`/admin/users/${u.id}`, {
                 method: "PATCH",
                 body: {
+                  ...(u.displayName?.trim() ? { displayName: u.displayName.trim() } : {}),
+                  ...(u.email?.trim() ? { email: u.email.trim() } : {}),
                   role: u.role,
                   canPublish: u.canPublish,
                   disabled: u.disabled,
-                  author: {
-                    isPublic: Boolean(u.author?.isPublic),
-                    ...(u.author?.slug ? { slug: u.author.slug } : {}),
-                    name: { bn: u.author?.name?.bn ?? "", en: u.author?.name?.en ?? "" },
-                    bio: { bn: u.author?.bio?.bn ?? "", en: u.author?.bio?.en ?? "" },
-                    avatarUrl: u.author?.avatarUrl ?? "",
-                    social: socialBody(u.author?.social ?? {}),
-                  },
+                  author: bylineBody(u.author ?? {}),
                 },
               });
               setSaved(true);
@@ -158,6 +225,15 @@ function UserRow({ user, roles, label, onSaved }: { user: User; roles: RoleOptio
             }
           }}
         >
+          <label className="text-sm">
+            {t("users.name")}
+            <input value={u.displayName ?? ""} maxLength={120} onChange={(e) => setU({ ...u, displayName: e.target.value })} className={field} />
+          </label>
+          <label className="text-sm">
+            {t("users.email")}
+            <input type="email" value={u.email ?? ""} onChange={(e) => setU({ ...u, email: e.target.value })} className={field} />
+            {u.email !== user.email && <span className="mt-1 block text-muted">{t("users.emailChangeHelp")}</span>}
+          </label>
           <label className="text-sm">
             {t("users.role")}
             <select value={u.role} onChange={(e) => setU({ ...u, role: e.target.value })} className={field}>
@@ -179,38 +255,9 @@ function UserRow({ user, roles, label, onSaved }: { user: User; roles: RoleOptio
               {t("users.disabled")}
             </label>
           </div>
-          <fieldset className="grid gap-3 sm:col-span-2 sm:grid-cols-2">
-            <legend className="mb-1 text-sm font-semibold">{t("users.byline")}</legend>
-            <label className="flex items-center gap-2 text-sm sm:col-span-2">
-              <input type="checkbox" className="h-5 w-5" checked={Boolean(u.author?.isPublic)} onChange={(e) => setU({ ...u, author: { ...u.author, isPublic: e.target.checked } })} />
-              {t("users.bylinePublic")}
-            </label>
-            <label className="text-sm">
-              {t("users.bylineSlug")}
-              <input value={u.author?.slug ?? ""} onChange={(e) => setU({ ...u, author: { ...u.author, slug: e.target.value } })} className={field} />
-            </label>
-            <div className="text-sm sm:row-span-2">
-              {t("users.photo")}
-              <div className="mt-1">
-                <AvatarField value={u.author?.avatarUrl ?? ""} onChange={(url) => setU({ ...u, author: { ...u.author, avatarUrl: url } })} />
-              </div>
-            </div>
-            {(["bn", "en"] as const).map((l) => (
-              <label key={`n${l}`} className="text-sm">
-                {t(l === "bn" ? "users.bylineNameBn" : "users.bylineNameEn")}
-                <input lang={l} value={u.author?.name?.[l] ?? ""} onChange={(e) => setU({ ...u, author: { ...u.author, name: { ...u.author?.name, [l]: e.target.value } } })} className={field} />
-              </label>
-            ))}
-            {(["bn", "en"] as const).map((l) => (
-              <label key={`b${l}`} className="text-sm">
-                {t(l === "bn" ? "users.bioBn" : "users.bioEn")}
-                <textarea lang={l} rows={2} value={u.author?.bio?.[l] ?? ""} onChange={(e) => setU({ ...u, author: { ...u.author, bio: { ...u.author?.bio, [l]: e.target.value } } })} className={`${field} py-2`} />
-              </label>
-            ))}
-            <div className="sm:col-span-2">
-              <SocialFields value={u.author?.social ?? {}} onChange={(social) => setU({ ...u, author: { ...u.author, social } })} />
-            </div>
-          </fieldset>
+          <div className="sm:col-span-2">
+            <BylineFields value={u.author ?? {}} onChange={(author) => setU({ ...u, author })} />
+          </div>
           <div className="sm:col-span-2">
             <ErrorNote message={error} />
             <div className="mt-2 flex items-center gap-3">
@@ -258,18 +305,20 @@ export default function UsersPage() {
     managesUsers: r.permissions.includes("users:manage"),
   }));
   const assignable = allRoles.filter((r) => me?.role === "admin" || !r.managesUsers);
+  const staffRoles = allRoles.filter((r) => r.key !== "reader");
   const roleLabel = (key: string) => allRoles.find((r) => r.key === key)?.label ?? key;
   const [q, setQ] = useState("");
   const [role, setRole] = useState("");
   const [page, setPage] = useState(1);
-  const params = new URLSearchParams({ page: String(page), limit: "25" });
+  const params = new URLSearchParams({ kind: "staff", page: String(page), limit: "25" });
   if (q) params.set("q", q);
   if (role) params.set("role", role);
   const { data, error, reload } = useApi<{ data: User[]; meta: { totalPages: number } }>(`/admin/users?${params}`);
   return (
     <div>
       <PageTitle>{t("nav.users")}</PageTitle>
-      <InviteForm roles={assignable} onDone={() => void reload()} />
+      <p className="mb-4 text-sm text-muted">{t("users.staffIntro")}</p>
+      <InviteForm roles={assignable.filter((r) => r.key !== "reader")} onDone={() => void reload()} />
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <label className="text-sm sm:col-span-2">
           {t("common.search")}
@@ -279,7 +328,7 @@ export default function UsersPage() {
           {t("users.role")}
           <select value={role} onChange={(e) => { setRole(e.target.value); setPage(1); }} className={field}>
             <option value="">{t("common.all")}</option>
-            {allRoles.map((r) => (
+            {staffRoles.map((r) => (
               <option key={r.key} value={r.key}>
                 {r.label}
               </option>

@@ -308,7 +308,7 @@ test("newsroom screens fit a phone screen without sideways scrolling", async ({ 
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL((u) => u.pathname === "/en/admin");
-  for (const path of ["/en/admin", "/en/admin/articles", "/en/admin/seo", "/en/admin/calendar", "/en/admin/media", "/en/admin/taxonomy", "/en/admin/users", "/en/admin/roles", "/en/admin/curation"]) {
+  for (const path of ["/en/admin", "/en/admin/articles", "/en/admin/seo", "/en/admin/calendar", "/en/admin/media", "/en/admin/taxonomy", "/en/admin/users", "/en/admin/readers", "/en/admin/roles", "/en/admin/curation"]) {
     await page.goto(path);
     await expect(page.locator("#cms-main h1")).toBeVisible();
     await page.waitForTimeout(1000);

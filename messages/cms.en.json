@@ -8,7 +8,8 @@
     "taxonomy": "Sections & tags",
     "homepage": "Homepage layout",
     "pages": "Info pages",
-    "users": "Users",
+    "users": "Staff & writers",
+    "readers": "Readers",
     "ads": "Advertising",
     "audit": "Audit log",
     "profile": "My byline",
@@ -357,6 +358,8 @@
     "mostRead": "Most read"
   },
   "users": {
+    "emailChangeHelp": "They will sign in with the new email from now on; their password stays the same.",
+    "staffIntro": "Reporters, editors and everyone else with a newsroom role. Readers who only signed up to read the site are on the Readers page.",
     "email": "Email",
     "name": "Name",
     "role": "Role",
@@ -396,7 +399,8 @@
     "remove": "Remove",
     "removeConfirm": "Remove {name} for good? They can no longer sign in, disappear from every list, and their name is taken off all stories.",
     "social": "Social links",
-    "socialHelp": "Full links (https://…). Only the ones filled in are shown on stories and the reporter's page."
+    "socialHelp": "Full links (https://…). Only the ones filled in are shown on stories and the reporter's page.",
+    "inviteWithByline": "Add the reporter's byline now (photo, byline name, bio, social links)"
   },
   "ads": {
     "intro": "The AdSense publisher id comes from the server environment (NEXT_PUBLIC_ADSENSE_CLIENT). Enter the AdSense slot id for each placement and switch it on or off here.",
@@ -690,5 +694,16 @@
     "remove": "Remove photo",
     "someFailed": "{count} photos could not be uploaded. Please try again.",
     "bodyOptional": "Body (optional for a gallery)"
+  },
+  "readers": {
+    "intro": "People who signed up on the site to read the news. They have no access to the newsroom.",
+    "joined": "Joined",
+    "manage": "Manage",
+    "promote": "Give a newsroom role",
+    "promoteConfirm": "Give {name} the {role} role? They will move to the Staff & writers page.",
+    "enable": "Enable account",
+    "disable": "Disable account",
+    "removeConfirm": "Remove {name}'s account for good? They can no longer sign in.",
+    "searchPlaceholder": "Name or email"
   }
 }
