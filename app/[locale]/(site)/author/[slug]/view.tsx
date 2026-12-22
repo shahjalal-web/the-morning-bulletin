@@ -56,7 +56,7 @@ export async function AuthorView({ rawLocale, rawSlug, page }: { rawLocale: stri
         <header className="mt-4 flex flex-col gap-4 border-b border-rule pb-6 sm:flex-row sm:items-center sm:gap-6">
           {/* eslint-disable-next-line @next/next/no-img-element -- byline photo from the newsroom's media URL */}
           <img
-            src={author.avatarUrl ? avatarSrc(author.avatarUrl, 224) : "/brand/mark.svg"}
+            src={author.avatarUrl ? avatarSrc(author.avatarUrl, 224) : "/brand/mark.png"}
             alt=""
             width={112}
             height={112}

@@ -117,7 +117,7 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/news/
             </h1>
             <BylineCard locale={locale} story={a}>
               <ShareActions url={url} title={a.title} />
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
                 <ReaderControls />
                 <EditStoryLink id={a.id} />
                 <BookmarkButton group={a.translationGroup} />

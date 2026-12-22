@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/config";
 import { formatDateTime, formatTime, formatDate, dhakaDay } from "@/lib/format";
 import { getT } from "@/lib/i18n";
 import type { ArticleCard } from "@/lib/types";
-import { AuthorSocial, avatarSrc } from "./author-social";
+import { avatarSrc } from "./author-social";
 import { paths } from "@/lib/urls";
 
 /** Absolute, time-zone fixed timestamps: no fake "x minutes ago" freshness. */
@@ -47,7 +47,7 @@ export function BylineCard({ locale, story, children }: { locale: Locale; story:
               <img key={a.id} src={avatarSrc(a.avatarUrl!, 112)} alt="" width={56} height={56} loading="lazy" className="h-12 w-12 rounded-full border-2 border-brand/40 bg-paper object-cover ring-2 ring-surface sm:h-14 sm:w-14" />
             ))
           ) : (
-            <img src="/brand/mark.svg" alt="" width={56} height={56} className="h-12 w-12 rounded-full border-2 border-brand/40 bg-paper p-1.5 sm:h-14 sm:w-14" />
+            <img src="/brand/mark.png" alt="" width={56} height={56} className="h-12 w-12 rounded-full border-2 border-brand/40 bg-paper p-1.5 sm:h-14 sm:w-14" />
           )}
           {/* eslint-enable @next/next/no-img-element */}
         </div>
@@ -83,12 +83,6 @@ export function BylineCard({ locale, story, children }: { locale: Locale; story:
           )}
         </div>
       </div>
-      {/* The reporter's own profile links (for a single byline; several reporters link from their pages). */}
-      {story.authors.length === 1 && story.authors[0]!.social && Object.keys(story.authors[0]!.social).length > 0 && (
-        <div className="mt-2 pl-[3.75rem] sm:pl-[4.25rem]">
-          <AuthorSocial name={story.authors[0]!.name} social={story.authors[0]!.social} />
-        </div>
-      )}
       {children && <div className="no-print mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule pt-3">{children}</div>}
     </div>
   );

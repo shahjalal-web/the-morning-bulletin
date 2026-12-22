@@ -22,11 +22,8 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
       <SiteHeader locale={locale} categories={categories} />
       {/* Printed pages carry the masthead (the site header itself is not printed). */}
       <div className="print-only mx-4 items-center justify-between gap-4 border-b-2 border-black pb-3">
-        {/* eslint-disable @next/next/no-img-element -- static brand images */}
-        <span className="flex items-center gap-3">
-          <img src="/brand/mark.svg" alt="" width={44} height={44} className="h-11 w-11" />
-          <img src="/brand/wordmark-light.png" alt={SITE_NAME[locale]} width={182} height={44} className="h-11 w-auto" />
-        </span>
+        {/* eslint-disable @next/next/no-img-element -- static brand image */}
+        <img src="/brand/wordmark-light.png" alt={SITE_NAME[locale]} width={165} height={44} className="h-12 w-auto" />
         {/* eslint-enable @next/next/no-img-element */}
         <span className="text-xs">{SITE_URL.replace(/^https?:\/\//, "")}</span>
       </div>

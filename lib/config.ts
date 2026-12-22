@@ -11,7 +11,7 @@ export const otherLocale = (l: Locale): Locale => (l === "bn" ? "en" : "bn");
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
-export const SITE_NAME: Record<Locale, string> = { bn: "দ্য মর্নিং বুলেটিন", en: "The Morning Bulletin" };
+export const SITE_NAME: Record<Locale, string> = { bn: "দ্য টাইমস পারস্পেক্টিভ", en: "The Times Perspective" };
 
 /** The newsroom works in Bangladesh Standard Time. */
 export const TIME_ZONE = "Asia/Dhaka";

@@ -17,7 +17,7 @@ export function AvatarField({ value, onChange, help }: { value: string; onChange
   return (
     <div className="flex flex-wrap items-center gap-3 text-sm">
       <img
-        src={value ? avatarSrc(value, 128) : "/brand/mark.svg"}
+        src={value ? avatarSrc(value, 128) : "/brand/mark.png"}
         alt=""
         width={64}
         height={64}

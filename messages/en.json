@@ -1,6 +1,6 @@
 {
   "common": {
-    "siteName": "The Morning Bulletin",
+    "siteName": "The Times Perspective",
     "tagline": "Verified news, plainly told",
     "skipToContent": "Skip to main content",
     "loading": "Loading…",
@@ -108,7 +108,7 @@
     "previous": "Previous page",
     "noStories": "There are no stories here yet.",
     "latestTitle": "Latest news",
-    "latestDescription": "The most recently published stories from The Morning Bulletin, newest first.",
+    "latestDescription": "The most recently published stories from The Times Perspective, newest first.",
     "categoryDescription": "Latest news and analysis from {name}.",
     "tagTitle": "Topic: {name}",
     "tagDescription": "All stories about “{name}”.",
@@ -154,7 +154,7 @@
   },
   "topics": {
     "title": "Explore by topic",
-    "description": "Browse The Morning Bulletin by section and by the topics we cover most.",
+    "description": "Browse The Times Perspective by section and by the topics we cover most.",
     "sections": "Sections",
     "popular": "Popular topics",
     "authors": "Writers and desks"
@@ -225,7 +225,7 @@
     "error": "Subscribing is not possible right now. Please try again later.",
     "invalidEmail": "Enter a valid email address.",
     "confirmTitle": "Confirm your subscription",
-    "confirmIntro": "Press the button below to start receiving The Morning Bulletin newsletter.",
+    "confirmIntro": "Press the button below to start receiving The Times Perspective newsletter.",
     "confirmButton": "Yes, subscribe me",
     "confirmed": "Thank you! Your subscription is active.",
     "unsubTitle": "Unsubscribe",
@@ -238,7 +238,7 @@
     "sections": "Sections",
     "info": "About us",
     "explore": "Explore",
-    "rights": "© {year} The Morning Bulletin",
+    "rights": "© {year} The Times Perspective",
     "pages": {
       "about": "About",
       "contact": "Contact",

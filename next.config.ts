@@ -31,9 +31,14 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Cloudinary resizes and converts the photos (see lib/image-loader.ts), so Vercel's
+    // Image Optimization (a small free quota, counted per photo, width and format) is not used.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    // Fewer widths mean fewer resized copies to make and better CDN cache hits.
+    deviceSizes: [640, 828, 1080, 1280, 1920],
+    imageSizes: [128, 256, 384],
     qualities: [70, 75],
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
   },
   async rewrites() {
     // The browser talks to one origin; the API stays private behind this proxy,

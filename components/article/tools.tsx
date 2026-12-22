@@ -9,7 +9,7 @@ import { apiFetch } from "@/lib/client-api";
 import { paths } from "@/lib/urls";
 
 const btn =
-  "inline-flex min-h-10 items-center gap-2 rounded border border-rule-strong px-3 text-sm font-semibold hover:bg-surface-2 aria-pressed:bg-brand-soft";
+  "inline-flex min-h-9 min-w-9 items-center justify-center gap-2 rounded border border-rule-strong px-2.5 text-sm font-semibold hover:bg-surface-2 aria-pressed:bg-brand-soft sm:min-h-10 sm:px-3";
 
 /** Thin bar fixed to the top edge: shows progress without covering any text. */
 export function ReadingProgress({ targetId }: { targetId: string }) {
@@ -79,7 +79,7 @@ export function ReaderControls() {
   };
 
   return (
-    <div role="group" aria-label={t("readingTools")} className="flex flex-wrap items-center gap-2">
+    <div role="group" aria-label={t("readingTools")} className="flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
       <span className="hidden text-sm text-muted sm:inline">{t("textSize")}</span>
       <button type="button" className={btn} onClick={() => change(-1)} disabled={size === "sm"} aria-label={t("smaller")}>
         A−
@@ -98,14 +98,18 @@ export function ReaderControls() {
           if (next) document.getElementById("article-top")?.scrollIntoView();
         }}
       >
-        {focus ? t("exitFocus") : t("focusMode")}
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true" className="sm:hidden">
+          <path d="M2 5.5C4.5 4 7.5 4 12 6.5 16.5 4 19.5 4 22 5.5V19c-2.5-1.5-5.5-1.5-10 1-4.5-2.5-7.5-2.5-10-1Z" />
+          <path d="M12 6.5V20" />
+        </svg>
+        <span className="sr-only sm:not-sr-only">{focus ? t("exitFocus") : t("focusMode")}</span>
       </button>
     </div>
   );
 }
 
 /* Share links open the network's own share page; nothing loads from them until the reader clicks. */
-const shareBtn = "inline-flex min-h-10 items-center gap-2 rounded px-3.5 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2";
+const shareBtn = "inline-flex min-h-9 min-w-9 items-center justify-center gap-2 rounded px-2.5 text-sm sm:min-h-10 sm:px-3.5 font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2";
 const ICON = {
   facebook: "M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.6 2 14.4 2 11.8 2 10 3.6 10 6.4v2.1H7.3v3.4H10V22h4V11.9h2.8l.4-3.4Z",
   whatsapp: "M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2Z",
@@ -130,7 +134,7 @@ export function ShareActions({ url, title }: { url: string; title: string }) {
     { key: "whatsapp", href: `https://wa.me/?text=${text}%20${u}`, label: t("shareWhatsApp"), text: t("shareShort"), color: "bg-[#13773f]", icon: ICON.whatsapp },
   ];
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
       {links.map((l) => (
         <a key={l.key} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label} title={l.label} className={`${shareBtn} ${l.color}`}>
           <Glyph d={l.icon} />
@@ -172,9 +176,16 @@ export function ShareActions({ url, title }: { url: string; title: string }) {
           setTimeout(() => setCopied(false), 2500);
         }}
       >
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="sm:hidden">
-          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
-          <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+        {/* On phones the icon turns into a tick for a moment once the link is copied. */}
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={`sm:hidden ${copied ? "text-brand" : ""}`}>
+          {copied ? (
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
+          ) : (
+            <>
+              <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+              <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+            </>
+          )}
         </svg>
         <span className="sr-only sm:not-sr-only">{t("copyLink")}</span>
       </button>
@@ -185,7 +196,7 @@ export function ShareActions({ url, title }: { url: string; title: string }) {
         </svg>
         <span className="sr-only sm:not-sr-only">{t("print")}</span>
       </button>
-      <span role="status" className="text-sm text-brand">
+      <span role="status" className="sr-only text-sm text-brand sm:not-sr-only">
         {copied ? t("copied") : ""}
       </span>
     </div>
@@ -218,7 +229,7 @@ export function BookmarkButton({ group }: { group: string }) {
     };
   }, [status, group]);
 
-  if (status === "loading") return <span className="inline-block h-10 w-28" aria-hidden="true" />;
+  if (status === "loading") return <span className="inline-block h-9 w-9 sm:h-10 sm:w-28" aria-hidden="true" />;
   if (status === "anonymous") {
     return (
       <Link
@@ -335,8 +346,9 @@ export function EditStoryLink({ id }: { id: string }) {
   const { me } = useAuth();
   if (!me?.permissions.includes("article:create")) return null;
   return (
-    <Link href={paths.admin(locale, `articles/${id}`)} className={`${btn} border-brand text-brand`}>
-      ✎ {t("editStory")}
+    <Link href={paths.admin(locale, `articles/${id}`)} className={`${btn} border-brand text-brand`} title={t("editStory")}>
+      <span aria-hidden="true">✎</span>
+      <span className="sr-only sm:not-sr-only">{t("editStory")}</span>
     </Link>
   );
 }

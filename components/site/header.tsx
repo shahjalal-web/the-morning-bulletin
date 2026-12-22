@@ -13,9 +13,9 @@ function Wordmark({ locale }: { locale: Locale }) {
   return (
     <Link href={paths.home(locale)} className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={SITE_NAME[locale]}>
       {/* eslint-disable @next/next/no-img-element -- small static brand images with fixed dimensions */}
-      <img src="/brand/mark.svg" alt="" width={44} height={44} className="hidden h-9 w-9 min-[380px]:block sm:h-11 sm:w-11" />
-      <img src="/brand/wordmark-light.png" alt="" width={182} height={44} className="logo-light h-6 w-auto min-[380px]:h-7 sm:h-11" />
-      <img src="/brand/wordmark-dark.png" alt="" width={182} height={44} className="logo-dark h-6 w-auto min-[380px]:h-7 sm:h-11" />
+      {/* The masthead is the blackletter wordmark itself (a dark and a light copy for the two themes). */}
+      <img src="/brand/wordmark-light.png" alt="" width={165} height={44} className="logo-light h-8 w-auto min-[380px]:h-9 sm:h-12" />
+      <img src="/brand/wordmark-dark.png" alt="" width={165} height={44} className="logo-dark h-8 w-auto min-[380px]:h-9 sm:h-12" />
       {/* eslint-enable @next/next/no-img-element */}
     </Link>
   );
